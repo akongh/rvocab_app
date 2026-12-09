@@ -1,2 +1,7 @@
 /target
+<<<<<<< HEAD
 /rvocab.html
+=======
+/rvocab.html
+/src/resource.res
+>>>>>>> origin/dev_rust
