@@ -45,11 +45,7 @@ fn main() {
     let mut file = File::open(input_file_name).expect(ERR_OPEN);
     let mut raw_vocab = String::new();
     file.read_to_string(&mut raw_vocab).expect(ERR_READ);
-<<<<<<< HEAD
-    if raw_vocab.len() == 0 {
-=======
     if raw_vocab.is_empty() {
->>>>>>> origin/dev_rust
         println!("{ERR_EMPTY}");
         println!("{ERR_NOT_DONE}");
         process::exit(0);
@@ -59,15 +55,9 @@ fn main() {
     // Clearing text and reducing spaces.
     let re1 = Regex::new(r"[^A-Za-z]").unwrap();
     let re2 = Regex::new(r" {2,}").unwrap();
-<<<<<<< HEAD
-    raw_vocab = re1.replace_all(&mut raw_vocab, " ").to_string();
-    raw_vocab = re2.replace_all(&mut raw_vocab, " ").trim().to_string();
-    if raw_vocab.len() == 0 {
-=======
     raw_vocab = re1.replace_all(&raw_vocab, " ").to_string();
     raw_vocab = re2.replace_all(&raw_vocab, " ").trim().to_string();
     if raw_vocab.is_empty() {
->>>>>>> origin/dev_rust
         println!("{ERR_NOT_HAVE}");
         println!("{ERR_NOT_DONE}");
         process::exit(0);
@@ -89,11 +79,7 @@ fn main() {
         }
     }
     println!("{MSG_CLEARED}");
-<<<<<<< HEAD
-    if raw_vocab_vec_clear.len() == 0 {
-=======
     if raw_vocab_vec_clear.is_empty() {
->>>>>>> origin/dev_rust
         println!("{ERR_WORDS_LENGTH}");
         println!("{ERR_NOT_DONE}");
         process::exit(0);
@@ -101,15 +87,9 @@ fn main() {
 
     // MAIN LOGIC BEGIN
 
-<<<<<<< HEAD
-    // Removing duplicate words and counting the number for each word.
-    let mut count = 0;
-    let mut word = raw_vocab_vec_clear.get(0).unwrap().to_string();
-=======
     // Removing duplicate words and counting the frequency for each word.
     let mut count = 0;
     let mut word = raw_vocab_vec_clear.first().unwrap().to_string();
->>>>>>> origin/dev_rust
     let mut rvocab_vec = vec![];
     for el in raw_vocab_vec_clear {
         if word == el {
@@ -127,18 +107,12 @@ fn main() {
     let count_word = (count, word);
     rvocab_vec.push(count_word.clone());
 
-<<<<<<< HEAD
-    // Sort words by their number.
-    rvocab_vec.sort_by(|a, b| b.0.cmp(&a.0));
 
-    // Alignment by spaces of length of quantity strings and making of a vector of HTML-list elements.
-=======
     // Sort words by their frequency.
     // rvocab_vec.sort_by(|a, b| b.0.cmp(&a.0));
     rvocab_vec.sort_by_key(|b| std::cmp::Reverse(b.0));
 
     // Alignment the length of the substrings of frequency by spaces and creating a vector of HTML-list elements.
->>>>>>> origin/dev_rust
     let mut rvocab_vec_string = vec![];
     let count_max_length = rvocab_vec[0].0.to_string().len();
     let leveling_space = "&nbsp;".to_string();
@@ -163,15 +137,7 @@ fn main() {
 
     // MAIN LOGIC END
 
-<<<<<<< HEAD
-    // Making additional data for a template.
-    let css_style = include_str!("style.css").to_string();
-    let count = rvocab_vec_string.len().to_string();
-    let date_time = Local::now().format("%Y-%m-%d %H:%M:%S").to_string();
-    let rvocab = rvocab_vec_string.join("\n");
 
-    // Obtaining markup from a template & style.
-=======
     // Making statistical data for a template.
     let count = rvocab_vec_string.len().to_string();
     let date_time = Local::now().format("%Y-%m-%d %H:%M:%S").to_string();
@@ -181,7 +147,6 @@ fn main() {
 
     // Obtaining markup from a template & style.
     let css_style = include_str!("style.css").to_string();
->>>>>>> origin/dev_rust
     let mut html_template = include_str!("template.html").to_string();
 
     // Filling out the template.

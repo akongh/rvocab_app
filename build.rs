@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-fn main() {
-    if cfg!(target_os = "windows") {
-        println!("cargo:rustc-link-arg=src/resource.res");
-        println!("cargo:rerun-if-changed=src/resource.res");
-    }
-}
-=======
 use std::env;
 use std::path::Path;
 use std::process::Command;
@@ -34,4 +26,3 @@ fn main() {
             println!("cargo:rerun-if-changed={}", rc_path.display());
         }
     }
->>>>>>> origin/dev_rust
